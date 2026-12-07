@@ -29,7 +29,7 @@ const workshopStations = [{ x: 392, y: 190 }, { x: 145, y: 233 }, { x: 650, y: 2
 export function stationPositions(count, room) {
   if (room === 2) return workshopStations;
   return Array.from({ length: count }, (_, index) => ({
-    x: count === 1 ? 400 : 150 + 500 * index / (count - 1),
+    x: count === 1 ? 400 : count === 4 ? 100 + 600 * index / 3 : 150 + 500 * index / (count - 1),
     y: stationRow,
   }));
 }

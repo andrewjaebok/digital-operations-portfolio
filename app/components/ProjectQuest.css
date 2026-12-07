@@ -572,3 +572,6 @@
   .pocket-station-art--animated, .quest-building.is-opening .pocket-facade,
   .pocket-transition::before, .pocket-transition::after { animation: none; }
 }
+
+/* Four stations in the digital studio; keep labels inside their own footprint. */
+.quest-interior-0 .quest-room-prop{width:clamp(55px,22%,150px)}

@@ -167,10 +167,21 @@ function ProofRevision() {
   </>;
 }
 
+function InvoiceTaxReview() {
+  const [preview,setPreview] = useState(false);
+  return <>
+    <p>Review a fictional tax correction before saving. No production records are connected.</p>
+    <div className="quest-result" aria-live="polite"><strong>2 eligible jobs · $720.00 subtotal</strong><p>Current rate: 9.50% · Proposed rate: 9.75%</p><p>{preview ? "New tax $70.20 · Difference +$1.80" : "Current tax $68.40"}</p></div>
+    <div className="quest-demo-options"><button type="button" onClick={()=>setPreview(!preview)}>{preview ? "Undo preview" : "Preview new tax"}</button></div>
+    {preview && <p role="status">Preview only. The actual workspace requires explicit review and saving.</p>}
+  </>;
+}
+
 export const questStations = [
   [{ label: "Utility reports", action: "Find a report", kind: "counter", title: "Regional Utility Report Search", route: "/projects/customer-portal-redesign", Demo: ReportSearch },
     { label: "RX Pads", action: "Configure RX Pads", kind: "pads", title: "RX Pad Ordering", route: "/projects/prescription-pad-ordering-portal", Demo: PadOrder },
-    { label: "Logo directory", action: "Search the directory", kind: "directory", title: "University Logo Directory", route: "/projects/university-logo-directory", Demo: DirectorySearch }],
+    { label: "Logo directory", action: "Search the directory", kind: "directory", title: "University Logo Directory", route: "/projects/university-logo-directory", Demo: DirectorySearch },
+    { label: "Invoice desk", action: "Preview tax changes", kind: "invoice", title: "Invoice Workspace", route: "/projects/invoice-workspace", Demo: InvoiceTaxReview }],
   [{ label: "Server rack", action: "Inspect traffic", kind: "rack", title: "Ordering Server Traffic", route: "/projects/customer-ordering-protection", Demo: TrafficMonitor },
     { label: "Automation desk", action: "Revise a proof", kind: "automation", title: "Operational Systems & Automation", route: "/projects/operational-systems-automation", Demo: ProofRevision }],
   [

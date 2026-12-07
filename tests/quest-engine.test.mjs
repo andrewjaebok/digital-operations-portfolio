@@ -42,7 +42,7 @@ test('diagonals and resized viewports preserve the 230 pixel/second movement spe
 
 test('players can reach every station and leave its interaction range', () => {
   for (const [width, height] of [[800, 400], [300, 320]]) {
-    for (const [room, count] of [[0, 3], [1, 2], [2, 3]]) {
+    for (const [room, count] of [[0, 4], [1, 2], [2, 3]]) {
       const stations = stationPositions(count, room);
       assert.equal(nearbyStation(roomSpawn, stations), null);
       for (const [index, station] of stations.entries()) {

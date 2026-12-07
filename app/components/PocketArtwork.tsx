@@ -39,7 +39,7 @@ export function PocketFacade({ district }: { district: number }) {
 
 export function PocketStation({ kind }: { kind: string }) {
   const animated = kind === "rack" || kind === "automation" || kind === "arcade";
-  return <span className={`pocket-station-art${animated ? " pocket-station-art--animated" : ""}`} style={artwork(`station-${kind}`)} aria-hidden="true" />;
+  return <span className={`pocket-station-art${animated ? " pocket-station-art--animated" : ""}`} style={artwork(`station-${kind === "invoice" ? "directory" : kind}`)} aria-hidden="true" />;
 }
 
 export function PocketAvatar({ position, facing, stride, layered }: {
