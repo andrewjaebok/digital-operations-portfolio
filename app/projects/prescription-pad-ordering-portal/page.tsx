@@ -6,15 +6,17 @@ import ProjectOperatingViews from "../../components/ProjectOperatingViews";
 import RxOperationalResults from "../../components/RxOperationalResults";
 import RxExperienceEvidence from "../../components/RxExperienceEvidence";
 import RxExperiencePrototype from "../../components/RxExperiencePrototype";
+import RxDecemberStudy from "../../components/RxDecemberStudy";
 
 export const metadata: Metadata = {
-  title: "Prescription Pad Ordering | Product Operations Case Study",
+  title: "Prescription Pad Ordering | UX Research & Digital Experience Optimization",
   description: "A regulated ordering transformation that modernized a legacy customer journey, preserved production logic, and supported measurable new-user growth.",
 };
 
 const caseNavigation = [
   { id: "overview", label: "Overview & impact" },
-  { id: "assessment", label: "Discovery" },
+  { id: "rx-december", label: "December UX evolution" },
+  { id: "assessment", label: "Original discovery" },
   { id: "rx-journey", label: "Customer journey" },
   { id: "rx-wireframes", label: "UX design" },
   { id: "rx-validation", label: "Validation" },
@@ -54,12 +56,12 @@ export default function PrescriptionPadOrderingPortal() {
       number="PROJECT 02"
       archetype="REGULATED COMMERCE"
       shortTitle="Prescription Pad Ordering"
-      title="Prescription Pad Ordering Experience"
+      title="Prescription Pad Ordering: UX Research & Digital Experience Optimization"
       subtitle="Modernizing a regulated customer journey while preserving the production system behind it."
       summary="I evaluated and redesigned two connected California security prescription pad experiences, improving customer decision-making while preserving the 4D ordering logic and production processes that supported fulfillment."
       metadata={[
         { label: "Project Role", value: "Product Operations Lead" },
-        { label: "Scope", value: "Assessment · Requirements · Delivery · QA · Growth" },
+        { label: "Scope", value: "UX research · Interaction design · Delivery · QA · Growth" },
         { label: "Project type", value: "Regulated product and growth operations" },
         { label: "Status", value: "Delivered · Optimization ongoing" },
       ]}
@@ -72,10 +74,10 @@ export default function PrescriptionPadOrderingPortal() {
         { label: "Impact", copy: "Four tracked recurring support-question categories fell to zero over two months after launch." },
       ]}
     >
-      <div className="rx-new-ux-banner" aria-label="Six new UX and digital experience additions">
-        <strong>Ordering experience walkthrough</strong>
-        <p>See how customer questions shaped the journey, from product comparison to selecting a prescriber count.</p>
-        <div><a href="#rx-wireframes">See wireframes ↗</a><a href="#rx-prototype">Try prototype ↗</a><a href="#rx-accessibility">WCAG review ↗</a></div>
+      <div className="rx-new-ux-banner" aria-label="December UX evolution and evidence">
+        <strong>December 2026 / Latest UX iteration</strong>
+        <p>See the five provisional personas, competitive research, three design iterations and the V3 selection experience. The original photographs and historical outcomes are preserved below.</p>
+        <div><a href="#rx-december">Explore December research ↗</a><a href="#rx-dec-latest">See V3 design ↗</a><a href="#rx-prototype">Try updated prototype ↗</a></div>
       </div>
       <div className="executive-summary" aria-label="Case study executive summary">
         <article><span>Problem</span><p>A legacy ordering experience made compliant product selection and guidance harder to understand.</p></article>
@@ -84,6 +86,8 @@ export default function PrescriptionPadOrderingPortal() {
         <article><span>Impact · Measured</span><p>Four tracked recurring question categories fell to zero during the two-month follow-up.</p></article>
       </div>
     </CaseStudyWorkspace>
+
+    <RxDecemberStudy />
 
     <section className="shell featured-evidence" aria-labelledby="rx-feedback-title">
       <h2 id="rx-feedback-title">Customer calls showed what the ordering pages needed to explain</h2>
@@ -134,7 +138,7 @@ export default function PrescriptionPadOrderingPortal() {
       </ol>
     </section>
 
-    <section className="case-cover shell real-case-cover rx-case-cover"><span className="evidence-label">Delivered landing experience</span><Image src="/images/rx-pad-portal/index-after.png" width={1383} height={855} priority alt="Redesigned California security prescription pad landing page with clear navigation, value proposition, order actions, and trust indicators" /></section>
+    <section className="case-cover shell real-case-cover rx-case-cover"><span className="evidence-label">Original modernization · delivered landing experience</span><Image src="/images/rx-pad-portal/index-after.png" width={1383} height={855} priority alt="Redesigned California security prescription pad landing page with clear navigation, value proposition, order actions, and trust indicators" /></section>
 
     <section className="ownership-section shell" id="ownership">
       <div className="ownership-column"><p className="kicker">Product Operations Ownership</p><p>I treated the redesign as a customer, acquisition, and operational system improvement, not only a visual refresh.</p><ul><li>Audited the connected customer journey</li><li>Identified usability and content gaps</li><li>Translated customer calls into market insight</li><li>Defined and prioritized requirements</li><li>Protected backend and production dependencies</li><li>Implemented, iterated, and validated the experience</li></ul></div>
@@ -188,7 +192,7 @@ export default function PrescriptionPadOrderingPortal() {
     </section>
 
     <section className="analytics-section shell" id="analytics" aria-labelledby="analytics-title">
-      <div className="section-intro"><p className="kicker">Post-launch evidence</p><h2 id="analytics-title">GA4 acquisition increased after the redesign and content expansion</h2><p>Google Analytics showed an immediate increase in discovery and site activity following the website conversion and content expansion. The 30-day snapshot recorded 4.2K active users, 4.1K new users, and 14K events.</p></div>
+      <div className="section-intro"><p className="kicker">Post-launch evidence</p><h2 id="analytics-title">Historical GA4 acquisition after the original redesign and content expansion</h2><p>Google Analytics showed an immediate increase in discovery and site activity following the website conversion and content expansion. The 30-day snapshot recorded 4.2K active users, 4.1K new users, and 14K events.</p></div>
       <div className="analytics-evidence-grid">
         <figure className="evidence-frame analytics-primary"><div className="browser-bar" aria-hidden="true"><i/><i/><i/><span>30-day acquisition snapshot</span></div><Image src="/images/rx-pad-portal/analytics-30-days.png" width={797} height={411} unoptimized alt="Google Analytics 30-day report showing 4.2 thousand active users, 14 thousand events, and 4.1 thousand new users" /><figcaption><b>Acquisition growth:</b> New users increased 1,272%, active users increased 1,224.4%, and event activity increased 639.8% compared with the previous period.</figcaption></figure>
         <figure className="evidence-frame analytics-pages"><div className="browser-bar" aria-hidden="true"><i/><i/><i/><span>Prescription content visibility</span></div><Image src="/images/rx-pad-portal/analytics-page-views.png" width={294} height={386} unoptimized alt="Google Analytics page report showing increased views across California prescription pad pages" /><figcaption><b>Page-level visibility:</b> Multiple California prescription pad pages recorded substantial increases in views, supporting the content-led SEO and GEO strategy.</figcaption></figure>
@@ -223,7 +227,7 @@ export default function PrescriptionPadOrderingPortal() {
 
     <section className="impact-section shell" id="outcome">
       <p className="kicker">Outcome</p>
-      <h2>A clearer ordering capability that also opened a path for organic growth.</h2>
+      <h2>Original modernization: a clearer ordering capability and a path for organic growth.</h2>
       <div className="impact-grid"><div><strong>Zero</strong><span>Observed contacts in four tracked question categories during the two-month follow-up</span></div><div><strong>+50%</strong><span>Observed order increase from June to July</span></div><div><strong>+1,272%</strong><span>GA4 new users following redesign and content</span></div></div>
       <div className="outcome-columns"><article><h3>Customer experience</h3><ul><li>Clearer page purpose and next steps</li><li>Easier product comparison</li><li>More scannable prescriber selection</li><li>Improved responsive behavior</li></ul></article><article><h3>Operational outcomes</h3><ul><li>Existing order destinations preserved</li><li>Production workflow left unchanged</li><li>Customer calls captured as market insight</li><li>Lower-risk modernization approach</li></ul></article><article><h3>Growth foundation</h3><ul><li>SEO and GEO resource library</li><li>More entry points for high-intent customers</li><li>Observed increase in orders after launch</li><li>Clearer basis for future optimization</li></ul></article></div>
       <p className="impact-note">New users increased 1,272% compared with the previous reporting period. Prescription-page orders rose 50% from 20 in June to 30 in July, the highest count in the five-month series. The four tracked recurring-question categories declined 100%, from a combined baseline of 34.8 per month to zero during the two-month follow-up. Because completed-order events and a formal attribution model were not available, the order trend is presented as an observed signal rather than a sole-cause claim. The question result applies only to the four tracked categories.</p>
@@ -256,7 +260,7 @@ export default function PrescriptionPadOrderingPortal() {
     </section>
 
     <CaseStudyEnding
-      capabilities={["Regulated Product Operations", "Voice of Customer", "Growth Operations", "Legacy System Management", "Measurement Strategy"]}
+      capabilities={["UX Research & Interaction Design", "Information Architecture", "Voice of Customer", "Regulated Product Operations", "Legacy System Management", "Measurement Strategy"]}
       nextNumber="03"
       nextTitle="Lumafi Personal Finance Platform"
       nextDescription="Move from an established regulated workflow into zero-to-one product strategy, architecture, and release operations."

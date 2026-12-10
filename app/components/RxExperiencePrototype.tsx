@@ -1,33 +1,25 @@
 "use client";
 import {useState} from "react";
 import "./RxExperiencePrototype.css";
-
 type Format="Pocket"|"Desk";
-const steps=["Choose pad","Configure","Review","Handoff"] as const;
+const prices=[[5,92,110],[10,150,173],[20,243,288],[50,464,600],[100,839,1116]];
 export default function RxExperiencePrototype(){
- const [step,setStep]=useState(0);
- const [format,setFormat]=useState<Format|null>(null);
- const [count,setCount]=useState<number|null>(null);
+ const [format,setFormat]=useState<Format>("Pocket");
+ const [count,setCount]=useState(1);
  const [device,setDevice]=useState<"desktop"|"mobile">("desktop");
- const [error,setError]=useState("");
- const next=()=>{if(step===0&&!format){setError("Select a pad format before continuing.");return;}if(step===1&&!count){setError("Select a prescriber count before continuing.");return;}setError("");setStep(s=>Math.min(3,s+1))};
- const reset=()=>{setStep(0);setFormat(null);setCount(null);setError("")};
+ const [done,setDone]=useState(false);
+ const reset=()=>{setFormat("Pocket");setCount(1);setDone(false)};
  return <section className="shell rx-proto-section" id="rx-prototype" aria-labelledby="rx-proto-title">
-  <div className="rx-proto-intro"><p className="kicker">03 / Interactive ordering prototype</p><h2 id="rx-proto-title">Try the customer decision journey.</h2><p>A functional, retrospective prototype using sample choices. It demonstrates interface states only, does not place orders, calculate actual prices, collect personal data, or connect to the 4D checkout system. This is not an original pre-launch Figma prototype.</p></div>
-  <div className="rx-proto-view" role="group" aria-label="Prototype preview size"><button type="button" aria-pressed={device==="desktop"} onClick={()=>setDevice("desktop")}>Desktop</button><button type="button" aria-pressed={device==="mobile"} onClick={()=>setDevice("mobile")}>Mobile</button><button type="button" onClick={reset}>Restart</button></div>
-  <div className={`rx-proto-stage ${device==="mobile"?"is-mobile":""}`}>
-   <div className="rx-proto-app"><div className="rx-proto-appbar"><strong>California Security Prescription Pads</strong><span>Sample interaction · no purchase</span></div>
-    <div className="rx-proto-content">
-     <ol className="rx-proto-steps" aria-label="Ordering progress">{steps.map((label,i)=><li key={label} aria-current={step===i?"step":undefined} className={i<=step?"is-active":""}><span>{i+1}</span>{label}</li>)}</ol>
-     {step===0&&<div><h3>Choose your pad format</h3><p className="rx-proto-help">Select the physical pad type. You'll choose the number of prescribers next.</p><div className="rx-proto-options">{(["Pocket","Desk"] as const).map(value=><button type="button" key={value} aria-pressed={format===value} onClick={()=>{setFormat(value);setError("")}}><span className="rx-proto-format-icon" aria-hidden="true">{value==="Pocket"?"▤":"▥"}</span><strong>{value} prescription pads</strong><small>{value==="Pocket"?"Compact format":"Larger desk format"}</small></button>)}</div></div>}
-     {step===1&&<div><h3>How many prescribers?</h3><p className="rx-proto-help">For {format?.toLowerCase()} pads, choose a prescriber configuration. All ten options are represented here.</p><div className="rx-proto-counts" role="group" aria-label="Number of prescribers">{Array.from({length:10},(_,i)=>i+1).map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>{setCount(n);setError("")}}>{n}</button>)}</div></div>}
-     {step===2&&<div><h3>Review your selection</h3><p className="rx-proto-help">Confirm the configuration before proceeding to the existing ordering process.</p><dl className="rx-proto-review"><div><dt>Pad format</dt><dd>{format}</dd></div><div><dt>Prescribers</dt><dd>{count}</dd></div><div><dt>Prototype scope</dt><dd>Sample configuration only</dd></div></dl><p className="rx-proto-guidance">Production requirements, prescriber credentials, pricing, and fulfillment details must be confirmed in the actual live ordering process.</p></div>}
-     {step===3&&<div className="rx-proto-done" role="status"><h3>Ready for the existing order workflow</h3><p>Sample selection: <strong>{format} pads · {count} {count===1?"prescriber":"prescribers"}</strong>.</p><p>This prototype stops before the real server-side handoff. No order has been submitted and no information has been stored.</p><button type="button" onClick={reset}>Try another selection</button></div>}
-     {error&&<p className="rx-proto-error" role="alert">{error}</p>}
-     {step<3&&<div className="rx-proto-actions">{step>0&&<button type="button" className="rx-proto-back" onClick={()=>{setStep(x=>x-1);setError("")}}>Back</button>}<button type="button" className="rx-proto-next" onClick={next}>{step===2?"Preview handoff":"Continue"} →</button></div>}
-    </div>
-   </div>
-  </div>
-  <p className="rx-proto-footnote">Try leaving a step blank to inspect its error message, navigating backward, or switching to mobile view. The prototype is intentionally independent of live purchasing.</p>
- </section>;
+ <div className="rx-proto-intro"><p className="kicker">Interactive prototype / December V3</p><h2 id="rx-proto-title">Try the two-decision ordering experience.</h2><p>This reconstructed V3 selector demonstrates grouped choices, progressive disclosure, selection confirmation and responsive behavior. Sample historical prices are illustrative; no connection to live accounts, purchases or checkout.</p></div>
+ <div className="rx-proto-view" role="group" aria-label="Preview size"><button type="button" aria-pressed={device==="desktop"} onClick={()=>setDevice("desktop")}>Desktop</button><button type="button" aria-pressed={device==="mobile"} onClick={()=>setDevice("mobile")}>Mobile</button><button type="button" onClick={reset}>Restart</button></div>
+ <div className={`rx-proto-stage rx-proto-v3 ${device==="mobile"?"is-mobile":""}`}><div className="rx-proto-app"><div className="rx-proto-appbar"><strong>CASTLE PRESS / Rx Pads</strong><span>Sample interaction</span></div><div className="rx-proto-content">
+ <h3>Order security prescription pads</h3><p className="rx-proto-help">Choose a format and the number of prescribers who will appear on each pad.</p>
+ <fieldset className="rx-proto-fieldset"><legend>1. Select your pad format</legend><div className="rx-proto-options">{(["Pocket","Desk"] as const).map(value=><label key={value} className={format===value?"is-selected":""}><input type="radio" name="rx-demo-format" checked={format===value} onChange={()=>{setFormat(value);setDone(false)}}/><svg viewBox="0 0 100 80" aria-hidden="true"><rect x={value==="Pocket"?29:4} y={value==="Pocket"?5:22} width={value==="Pocket"?42:92} height={value==="Pocket"?70:36} rx="3" fill="#dceaf2" stroke="#97b2c2"/><text x={value==="Pocket"?35:10} y={value==="Pocket"?18:34} fontSize="9" fill="#38647b">Rx</text>{[0,1,2].map(i=><line key={i} x1={value==="Pocket"?35:10} x2={value==="Pocket"?65:90} y1={(value==="Pocket"?30:40)+i*6} y2={(value==="Pocket"?30:40)+i*6} stroke="#9db7c8"/>)}</svg><span><strong>{value} pad</strong><small>{value==="Pocket"?"4 × 5 in":"8 × 3.3 in"}</small><b>${value==="Pocket"?92:110}</b><small>5 pads · sample price</small></span></label>)}</div></fieldset>
+ <details className="rx-proto-pricing"><summary>Compare all quantity prices</summary><table><caption>Illustrative quantity pricing</caption><thead><tr><th scope="col">Pads</th><th scope="col">Pocket</th><th scope="col">Desk</th></tr></thead><tbody>{prices.map(([q,p,d])=><tr key={q}><th scope="row">{q}</th><td>${p.toLocaleString()}</td><td>${d.toLocaleString()}</td></tr>)}</tbody></table></details>
+ <fieldset className="rx-proto-fieldset"><legend>2. Prescribers per pad</legend><div className="rx-proto-counts">{Array.from({length:10},(_,i)=>i+1).map(n=><label key={n} className={count===n?"is-selected":""}><input type="radio" name="rx-demo-count" checked={count===n} onChange={()=>{setCount(n);setDone(false)}}/><span>{n}</span></label>)}</div></fieldset>
+ <div className="rx-proto-v3-summary"><div aria-live="polite"><small>Your selection</small><strong>{format} pad · {count} {count===1?"prescriber":"prescribers"}</strong></div><button type="button" className="rx-proto-next" onClick={()=>setDone(true)}>Continue to customization</button></div>
+ {done&&<div className="rx-proto-done" role="status"><h4>Ready for the existing workflow</h4><p>{format} pad · {count} {count===1?"prescriber":"prescribers"}. This demo stops before the server handoff; no order was created.</p><button type="button" onClick={reset}>Try another selection</button></div>}
+ <p className="rx-proto-guidance">Before ordering, gather applicable prescriber and practice information. Existing verification and proof review remain required.</p>
+ </div></div></div><p className="rx-proto-footnote">Use Tab and arrow keys to navigate the native radio groups, expand pricing, and compare mobile and desktop layouts.</p>
+ </section>
 }
