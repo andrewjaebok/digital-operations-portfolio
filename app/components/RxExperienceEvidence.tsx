@@ -49,20 +49,6 @@ export default function RxExperienceEvidence(){
   <div className="rx-heuristic-grid">{heuristic.map(h=><article key={h.principle}><h3>{h.principle}</h3><p><b>Available evidence:</b> {h.evidence}</p><p><b>Validation still needed:</b> {h.next}</p></article>)}</div>
   <div className="rx-research-plan"><h3>Real-user validation protocol to run</h3><ol><li>Recruit customers or representative participants and record relevant experience levels</li><li>On a phone, ask each participant to find a pocket pad for three prescribers, confirm turnaround, and start the correct order in a demo or test environment.</li><li>Check whether they can explain the timing and carry the format and prescriber count into the next step. Note where they backtrack or ask for help.</li><li>Capture task completion, selection errors, elapsed time, confidence/ease, and any assistance required</li><li>Record task instructions and order, compare devices, and disclose sample size and limitations before reporting outcomes</li></ol></div>
  </section>
- <section className="shell rx-exp-section" id="rx-accessibility" aria-labelledby="rx-accessibility-title">
-  <p className="kicker">05 / WCAG 2.2 AA evidence and testing plan</p><h2 id="rx-accessibility-title">Accessibility is a testable requirement, not a design claim.</h2>
-  <p className="rx-exp-lead">The portfolio documents responsive choices and describes accessible controls. This review identifies what can be inferred from the documented redesign and what still requires hands-on testing on the actual customer site. No WCAG conformance is claimed.</p>
-  <div className="rx-wcag-table" role="table" aria-label="Accessibility test plan">
-   <div className="rx-wcag-head" role="row"><b role="columnheader">WCAG 2.2 criterion</b><b role="columnheader">Current evidence</b><b role="columnheader">Required verification</b></div>
-   <div role="row"><b role="cell">1.3.1 Information and Relationships</b><span role="cell">Prescriber options and categories are visually grouped</span><span role="cell">Check semantic headings, labels and form groups</span></div>
-   <div role="row"><b role="cell">1.4.3 Contrast (Minimum)</b><span role="cell">Updated typography and color system are shown in screenshots</span><span role="cell">Measure rendered contrast for normal and interactive states</span></div>
-   <div role="row"><b role="cell">2.1.1 Keyboard</b><span role="cell">Selection controls are described as accessible, but no recorded keyboard audit</span><span role="cell">Complete the entire live flow using keyboard only</span></div>
-   <div role="row"><b role="cell">2.4.7 Focus Visible</b><span role="cell">Focus state behavior not independently verified</span><span role="cell">Check visible focus across product choices and order transitions</span></div>
-   <div role="row"><b role="cell">3.3.1 Error Identification</b><span role="cell">Order form handling is preserved by the existing 4D system</span><span role="cell">Test invalid/missing data and understandable error recovery</span></div>
-   <div role="row"><b role="cell">1.4.10 Reflow</b><span role="cell">Responsive layout is shown; no documented 320 CSS px / zoom audit</span><span role="cell">Test at narrow widths and 400% zoom</span></div>
-  </div>
-  <p className="rx-exp-caveat">Status: <strong>audit not completed</strong>. Screenshots and code descriptions do not establish assistive-technology compatibility. A formal outcome requires testing the actual production pages and documenting failures, fixes, and retesting.</p>
- </section>
  <section className="shell rx-exp-section" id="rx-design-measurement" aria-labelledby="rx-design-measurement-title">
   <p className="kicker">06 / Component system and digital analytics</p><h2 id="rx-design-measurement-title">Connect interface decisions to measurable customer tasks.</h2>
   <div className="rx-component-library" aria-label="Retrospective interface component documentation">
